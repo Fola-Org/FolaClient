@@ -1,6 +1,6 @@
 # Fola Client
 
-A soft, glassmorphic utility client for [Horizon](https://github.com/horizon-rust/horizon), packaged as a native Horizon mod (`.hmod`).
+A soft, glassmorphic utility client for [Horizon](https://github.com/horizon-rust/horizon), built as a native Horizon mod.
 
 Fola Client is written **only against the stable Horizon mod API** (`horizon-mod-api`, `api = "0.2"`). It uses no mixins, no engine internals and no undocumented hooks, so Horizon's native loader can recompile it for other Horizon builds automatically.
 
@@ -67,9 +67,9 @@ horizon-launcher native-lock .
 horizon-launcher native-build . --version nightly-2026-12-20-c666da0 --trust-native-code -v
 ```
 
-The build produces `folaclient-1.0.0.hmod` in the project folder (and reports the `uses.json` surface file used by the launcher's cross-version fit test).
+The build compiles the mod against the selected Horizon version's prebuilt game and installs it into that version as a native mod: `folaclient.dll` is placed in the version folder, recorded in `native-mods.json`, and the source package is copied to `horizon-native-mods/folaclient`. The launcher then selects the new build for the Horizon instance, so it is active the next time you press Play. On success the launcher prints `native-<commit>-<hash> built and selected for its instance.`
 
-Install the `.hmod` through the Horizon launcher (mods screen → install from file) or drop it into the launcher-managed mods folder.
+No `.hmod` archive is produced by this route; the launcher installs the compiled mod directly into its versions folder. Launch the game from the launcher (or with `horizon-launcher play`).
 
 ## Configuration
 
@@ -79,7 +79,8 @@ Everything is stored in `config/folaclient/config.json` inside Horizon's client 
 
 - Package manifest: `api = "0.2"`, `side = "client"`, `game = "26.3"`.
 - No `[[native.mixin]]`, no `module`/`bridge`/`loop` blocks and no `horizon-internals` dependency.
-- Only frozen API items are listed in the generated `uses.json`; if a future Horizon build changes one of them, the launcher can no longer recompile the mod against that build. A prebuilt `.hmod` is always exact to the build it was compiled for.
+- The launcher's build record lists no internal hooks for this mod (`internals: []`), so its fit test can recompile the mod against other Horizon builds automatically.
+- Verified with Horizon `nightly-2026-12-20-c666da0` (build `native-c666da0-62d1f7152d89`, Rust 1.99.1).
 - Client-side only: the mod never sends extra packets and keeps all features cosmetic/utility (HUD, chat formatting, clipboard, fullbright, waypoints).
 
 ## Project layout
