@@ -1,0 +1,15 @@
+[package]
+name = "folaclient"
+version = "1.0.0"
+edition = "2024"
+rust-version = "1.99"
+license = "MIT"
+description = "Fola Client - a soft, glassmorphic utility client for Horizon"
+
+[lib]
+name = "folaclient"
+
+[dependencies]
+# The pinned SDK's API crate. `cargo horizon-mod` / `horizon-launcher native-build` fetch it into
+# .horizon/sdk/; it is never part of the packaged .hmod.
+horizon-mod-api = { path = ".horizon/sdk/api/crates/horizon-mod-api" }
